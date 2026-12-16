@@ -1,30 +1,85 @@
-#include <bits/stdc++.h>
-#include <Date.h>
+#include <iostream>
+#include <limits>
+#include "Date.h"
+#include "Calendar.h"
 using namespace std;
 int main(){
     Date today = getCurrentDate();
-    cout<<"\n=========CALENDAR PROJECT=========\n";
-    cout<<"Today is: "<<today.day<<"/"<<today.month<<"/"<<today.year<<"\n";
+    int currentMonth = today.month;
+    int currentYear = today.year;
 
-    if(getDayOfWeek(today)==0) cout<<"Today is Sunday\n";
-    else if(getDayOfWeek(today)==1) cout<<"Today is Monday\n";
-    else if(getDayOfWeek(today)==2) cout<<"Today is Tuesday\n";
-    else if(getDayOfWeek(today)==3) cout<<"Today is Wednesday\n";
-    else if(getDayOfWeek(today)==4) cout<<"Today is Thursday\n";
-    else if(getDayOfWeek(today)==5) cout<<"Today is Friday\n";
-    else if(getDayOfWeek(today)==6) cout<<"Today is Saturday\n";
+    while(true){
+        cout << "\n========================================\n";
+        cout << "           CALENDAR APPLICATION\n";
+        cout << "========================================\n\n";
+        displayCalendar(currentMonth, currentYear);
+       
+        cout << "\n========================================\n";
+        cout << " [1] Previous Month\n";
+        cout << " [2] Next Month\n";
+        cout << " [3] Previous Year\n";
+        cout << " [4] Next Year\n";
+        cout << " [5] Go to Month/Year\n";
+        cout << " [6] Today\n";
+        cout << " [0] Exit\n";
+        cout << "========================================\n";
+        cout << "Your choice: ";
+        int choice;
+        if (!(cin >> choice)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input! Please enter a number.\n";
+        continue;
+}
 
-    Date date1;
-    cin>> date1.day >> date1.month >> date1.year;
-    if(isValidDate(date1)){
-        cout<<"Valid date\n";
-        cout<<"Leap Year: "<< (isLeapYear(date1.year) ? "Yes" : "No")<<"\n";
-        cout<<"Days in month: "<<daysInMonth(date1.month, date1.year)<<"\n";
-        cout<<"Date to days: "<< dateToDays(date1)<<"\n";
-        cout<<"Days from today: "<< daysBetween(today, date1)<<"\n";
+        if(choice == 1){
+            if(!previousMonth(currentMonth, currentYear)){
+                cout<<"Cannot go before January 1!\n";
+            }
+        }
+
+        else if(choice == 2){
+            nextMonth(currentMonth, currentYear);
+        }
+
+        else if(choice == 3){
+            if(!previousYear(currentYear)){
+                cout<<"Cannot go before Year 1!\n";
+            }
+        }
+
+        else if(choice == 4){
+            nextYear(currentYear);
+        }
+
+        else if (choice == 5) {
+        int newMonth, newYear;
+        cout << "Enter month and year (e.g. 5 2027): ";
+        if (!(cin >> newMonth >> newYear)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid input! Please enter numbers.\n";
+        } 
+        else if (isValidMonthYear(newMonth, newYear)) {
+            currentMonth = newMonth;
+            currentYear = newYear;
+        } 
+        else {
+            cout << "Invalid month or year!\n";
+        }
+}
+        else if(choice== 6){
+            currentMonth = today.month;
+            currentYear = today.year;
+        }
+        else if(choice == 0){
+            break;
+        }
+        else{
+            cout<<" Invalid choice. Please try again!\n";
+        }
+
     }
-    else{ 
-        cout<<"Invalid date\n";
-    }
+
     return 0;
 }

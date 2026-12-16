@@ -9,6 +9,9 @@ bool isLeapYear(int year){
 }
 
 int daysInMonth(int month, int year){
+    if(year < 1){
+        return 0; // Năm không hợp lệ
+    }
     switch(month){
         case 1: case 3: case 5: case 7: case 8: case 10: case 12:
             return 31;
@@ -23,7 +26,7 @@ int daysInMonth(int month, int year){
             }
     }
 
-    return 0; // Invalid month
+    return 0; // Tháng không hợp lệ
 }
 
 bool isValidDate(const Date& date){
