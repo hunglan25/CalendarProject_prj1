@@ -75,3 +75,11 @@ Date getCurrentDate(){
     currentDate.year = LocalTime->tm_year + 1900; // tm_year bắt đầu từ 1900
     return currentDate;
 }
+
+int compareDate(const Date& a, const Date& b){
+    long long da= dateToDays(a);
+    long long db= dateToDays(b);
+    if(da > db) return 1;
+    else if(da == db) return 0;
+    else return -1;
+}

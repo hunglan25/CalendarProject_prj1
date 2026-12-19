@@ -11,3 +11,5 @@ long long dateToDays(const Date& date); // Chuyển ngày sang số từ 01/01/0
 long long daysBetween(const Date& from, const Date& to); // Tính số ngày trong khoảng giữa 2 ngày
 int getDayOfWeek (const Date& date); // Lấy thứ trong tuần của ngày
 Date getCurrentDate(); // Lấy ngày hiện tại
+
+int compareDate( const Date& a, const Date& b);
