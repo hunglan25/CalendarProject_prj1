@@ -19,6 +19,7 @@ struct DayNode {
 
 bool isValidTime(const Time&  t);
 int compareTime(const Time& a, const Time& b); 
+bool isBlankString(const std::string& content);
 
 EventNode* createEventNode(const Time& startTime, const std::string& content);
 DayNode* createDayNode(const Date& date);

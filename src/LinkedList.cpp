@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cctype> 
 #include <string>
 #include "LinkedList.h"
 
@@ -15,6 +16,16 @@ int compareTime(const Time& a, const Time& b){
     else if(timea == timeb) return 0;
     else return -1;
 }
+
+bool isBlankString(const std::string& content) {
+    for (unsigned char c : content) { // Ép sang unsigned char để tránh lỗi với std::isspace
+        if (!std::isspace(c)) {
+            return false;
+        }
+    }
+    return true;
+}
+
 
 EventNode* createEventNode(const Time& startTime, const std::string& content){
     EventNode* newEventNode = new EventNode{startTime, content, nullptr};
