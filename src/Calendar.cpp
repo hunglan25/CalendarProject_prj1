@@ -53,6 +53,78 @@ std::cout << title << "\n\n";
     }
 }
 
+namespace {
+
+bool hasEventsOnDate(DayNode* eventList, const Date& date) {
+    for (DayNode* curr = eventList; curr != nullptr; curr = curr->nextDay) {
+        int cmp = compareDate(curr->date, date);
+        if (cmp == 0) {
+            return curr->firstEvent != nullptr;
+        }
+        if (cmp > 0) {
+            return false;
+        }
+    }
+    return false;
+}
+
+} // namespace
+
+void displayCalendarWithEvents(int month, int year, const Date& selectedDate, DayNode* eventList) {
+    if (!isValidMonthYear(month, year)) {
+        std::cout << "Invalid month or year!\n";
+        return;
+    }
+
+    const std::string monthNames[] = {
+        "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
+        "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
+    };
+
+    std::string title = monthNames[month - 1] + " " + std::to_string(year);
+    int padding = (50 - static_cast<int>(title.length())) / 2;
+    if (padding > 0) {
+        std::cout << std::string(padding, ' ');
+    }
+    std::cout << title << "\n\n";
+
+    int firstDay = getFirstDayOfMonth(month, year);
+    int daysInCurrentMonth = daysInMonth(month, year);
+
+    std::cout << "    SUN   MON   TUE   WED   THU   FRI   SAT\n";
+
+    // Canh lề trái 2 dấu cách, mỗi cột rộng 6 ký tự
+    std::cout << "  ";
+    for (int i = 0; i < firstDay; ++i) {
+        std::cout << "      ";
+    }
+
+    std::cout << std::setfill(' ');
+    for (int day = 1; day <= daysInCurrentMonth; ++day) {
+        Date d = {day, month, year};
+        bool isSelected = (day == selectedDate.day && month == selectedDate.month && year == selectedDate.year);
+        bool hasEvent = hasEventsOnDate(eventList, d);
+
+        std::string cell = isSelected ? ("[" + std::to_string(day) + "]") : std::to_string(day);
+        cell += (hasEvent ? "*" : " ");
+
+        std::cout << std::setw(6) << cell;
+
+        if ((firstDay + day) % 7 == 0) {
+            std::cout << "\n";
+            if (day < daysInCurrentMonth) {
+                std::cout << "  ";
+            }
+        }
+    }
+
+    if ((firstDay + daysInCurrentMonth) % 7 != 0) {
+        std::cout << "\n";
+    }
+
+    std::cout << "\n  [*] Day with events   [dd] Selected date\n";
+}
+
 bool isValidMonthYear(int month, int year){
     return (month >= 1 && month <= 12 && year >= 1);
 }
