@@ -75,5 +75,27 @@ int removeExpiredEvents(DayNode*& head, const Date& today){
     return removeDays;
 }
 
+EventStatus removeEvent(DayNode*& head, const Date& date, int eventIndex){
+    if(!isValidDate(date)) return EventStatus::InvalidDate;
+    if(deleteEvent(head, date, eventIndex)){
+        return EventStatus::Success;
+    }
+
+    return EventStatus::NotFound;
+
+}
+EventStatus editEvent(DayNode*& head, const Date& date, int eventIndex,
+    const Time& newStartTime, const std::string& newContent){
+    if(!isValidDate(date)) return EventStatus::InvalidDate;
+    if(!isValidTime(newStartTime)) return EventStatus::InvalidTime;
+    if(isBlankString(newContent)) return EventStatus::EmptyContent;
+
+    DayNode* day = findDay(head, date);
+    if(day == nullptr || eventIndex <1 || eventIndex > countEventsOnDay(day)) return EventStatus::NotFound;
+    deleteEvent(head, date, eventIndex);
+    insertEvent(head, date, newStartTime, newContent);
+    return EventStatus::Success;
+
+}
 
                      

@@ -12,7 +12,8 @@ enum class EventStatus {
     EmptyContent,
     TooFarInPast,
     TooFarInFuture,
-    OutOfViewRange
+    OutOfViewRange,
+    NotFound
 };
 
 EventStatus addEvent(DayNode*& head, const Date& eventDate, const Time& startTime, const std::string& content,
@@ -24,3 +25,7 @@ void showTodayEvents(DayNode* head, const Date& today);
 
 int removeExpiredEvents(DayNode*& head, const Date& today);
                      
+EventStatus editEvent(DayNode*& head, const Date& date, int eventIndex,
+                      const Time& newStartTime, const std::string& newContent);
+
+EventStatus removeEvent(DayNode*& head, const Date& date, int eventIndex);

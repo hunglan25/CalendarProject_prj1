@@ -115,6 +115,52 @@ int main() {
     check("TC20", "removeExpiredEvents on empty list returns 0",
           removeExpiredEvents(head, today) == 0 && head == nullptr);
 
+    // ===== 7. Test editEvent & removeEvent (Sprint 4 - F12, F13, F14) =====
+    Date dEdit = {20, 12, 2026};
+    addEvent(head, dEdit, {9, 0}, "Hop sang", today);
+    addEvent(head, dEdit, {20, 0}, "On bai toi", today);
+
+    // TC21: Đổi nội dung giữ nguyên giờ
+    check("TC21", "editEvent updates content keeping same time",
+          editEvent(head, dEdit, 1, {9, 0}, "Hop nhom sang") == EventStatus::Success &&
+          findDay(head, dEdit)->firstEvent->content == "Hop nhom sang");
+
+    // TC22: Đổi giờ sự kiện #2 từ 20:00 thành 07:00 -> tự nhảy lên đầu danh sách (F14)
+    check("TC22", "editEvent re-sorts events when time changes (20:00 -> 07:00)",
+          editEvent(head, dEdit, 2, {7, 0}, "Chay bo sang som") == EventStatus::Success &&
+          findDay(head, dEdit)->firstEvent->startTime.hour == 7 &&
+          findDay(head, dEdit)->firstEvent->content == "Chay bo sang som" &&
+          findDay(head, dEdit)->firstEvent->next->startTime.hour == 9);
+
+    // TC23: editEvent từ chối giờ sai, nội dung rỗng, index sai và KHÔNG làm mất dữ liệu cũ
+    check("TC23", "editEvent rejects invalid time/content/index without losing data",
+          editEvent(head, dEdit, 1, {25, 0}, "Sai gio") == EventStatus::InvalidTime &&
+          editEvent(head, dEdit, 1, {8, 0}, "   ") == EventStatus::EmptyContent &&
+          editEvent(head, dEdit, 0, {8, 0}, "Sai index") == EventStatus::NotFound &&
+          editEvent(head, dEdit, 99, {8, 0}, "Sai index") == EventStatus::NotFound &&
+          editEvent(head, {31, 4, 2026}, 1, {8, 0}, "Sai ngay") == EventStatus::InvalidDate &&
+          countEventsOnDay(findDay(head, dEdit)) == 2 &&
+          findDay(head, dEdit)->firstEvent->content == "Chay bo sang som");
+
+    // TC24: removeEvent từ chối ngày sai / index sai
+    check("TC24", "removeEvent rejects invalid date and out-of-range index",
+          removeEvent(head, {31, 4, 2026}, 1) == EventStatus::InvalidDate &&
+          removeEvent(head, dEdit, 0) == EventStatus::NotFound &&
+          removeEvent(head, dEdit, 5) == EventStatus::NotFound &&
+          removeEvent(head, {25, 12, 2026}, 1) == EventStatus::NotFound);
+
+    // TC25: removeEvent xóa sự kiện đầu tiên -> còn 1 sự kiện
+    check("TC25", "removeEvent deletes first event",
+          removeEvent(head, dEdit, 1) == EventStatus::Success &&
+          countEventsOnDay(findDay(head, dEdit)) == 1 &&
+          findDay(head, dEdit)->firstEvent->content == "Hop nhom sang");
+
+    // TC26: removeEvent xóa sự kiện duy nhất còn lại -> tự xóa luôn DayNode
+    check("TC26", "removeEvent deletes last event and removes empty DayNode",
+          removeEvent(head, dEdit, 1) == EventStatus::Success &&
+          findDay(head, dEdit) == nullptr &&
+          countDays(head) == 0);
+
     clearList(head);
 
     cout << "\n==========SUMMARY==========\n";

@@ -1,9 +1,10 @@
 22/12/2026
-4
+5
 05:00|Wake up
 05:30|do exercise
 06:00|Have breakfast
 08:00|congrat to my father 
+23:59|demo Calendar application
 31/12/2026
 1
 00:00|End of year
@@ -11,8 +12,10 @@
 1
 09:00|Dad's Birthday
 25/05/2027
-2
-08:00|My birthday
+4
+05:00|Wake up
+07:00|My birthday
+11:00|Have lunch with my family
 19:00|Have Dinner with my family
 04/07/2027
 1
